@@ -119,3 +119,5 @@ fun FavoritePokemonLayoutPreview() {
 //como fazer o espaco aumentar, qual o bug que faz aumentar o padding diminuir
 //o coracao e eu quero o coracao mais perto do canto.
 // ve se tira o compose da tela e joga a logica disso para outro lugar
+//precisa juntar as duas telas, use lazyColumn
+//muda o jeito que isso ta organizado, ta feio.
