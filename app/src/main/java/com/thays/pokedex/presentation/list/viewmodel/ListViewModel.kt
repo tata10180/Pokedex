@@ -22,7 +22,7 @@ class ListViewModel(private val repository: ListRepository) : ViewModel() {
     private val _uiState = MutableLiveData<PokemonUiState>()
     val uiState: LiveData<PokemonUiState> = _uiState
 
-    init{loadPokemon(20, 0)}
+    init{loadPokemon(100, 0)}
 
     fun loadPokemon(limit: Int, offset: Int) {
         viewModelScope.launch {

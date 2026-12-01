@@ -43,14 +43,16 @@ fun PokemonCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = Modifier
+        modifier = modifier
         .fillMaxWidth(),
         RoundedCornerShape(25.dp),
-        colors = CardDefaults.cardColors(light_greyBlue)) {
+        colors = CardDefaults.cardColors(light_greyBlue),
+        elevation = CardDefaults.cardElevation(3.dp)
+    ) {
 
         Box(modifier = Modifier
             .fillMaxWidth()
-            .height(180.dp)
+            .height(170.dp)
             .padding(16.dp)
         ) {
             Row(modifier = Modifier.fillMaxWidth(),
