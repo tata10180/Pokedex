@@ -4,18 +4,6 @@ import com.thays.pokedex.domain.model.Pokemon
 
 class ToggleFavoriteUseCase {
     operator fun invoke(currentList: List<Pokemon>?, pokemon: Pokemon): List<Pokemon> {
-//        if (currentList == null) {
-//            return listOf(pokemon)
-//        } else {
-//            return (currentList ?: emptyList()) + pokemon
-//        }
-//
-//        if (currentList.isNullOrEmpty()) {
-//            return listOf(pokemon)
-//        } else {
-//            return currentList.orEmpty() + pokemon
-//        }
-
         if (currentList.orEmpty().contains(pokemon)) {
             return currentList.orEmpty().filterNot {
                 it == pokemon

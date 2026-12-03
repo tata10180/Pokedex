@@ -8,9 +8,6 @@ import org.junit.Test
 
 class ToggleFavoriteUseCaseUnitTest {
 
-
-
-
     @Test
     fun toggling_on_a_null_list_adds_the_pokemon() {
         val result = useCase(null, pokemon)
@@ -29,6 +26,32 @@ class ToggleFavoriteUseCaseUnitTest {
         val result = useCase(pokemons, remove)
 
         assertEquals(listOf(pokemon_second),result)
+    }
+    @Test
+    fun toggling_adds_a_new_pokemon(){
+        val pokemons = listOf(pokemon)
+        val add = pokemon_second
+        val result = useCase(pokemons, add)
+
+        assertEquals(listOf(pokemon,pokemon_second), result)
+    }
+
+    @Test
+    fun toggling_imutability(){
+        val currentList = listOf(pokemon)
+        val result = useCase(currentList, pokemon_second)
+
+        assertEquals(listOf(pokemon, pokemon_second), result)
+        assertEquals(listOf(pokemon), currentList)
+
+    }
+    @Test
+    fun toggling_a_pokemon_that_doesnt_exist(){
+        val currentList = listOf(pokemon)
+        val pokemonNotInList = pokemon_second
+        val result = currentList.filterNot{ it == pokemonNotInList}
+
+        assertEquals(listOf(pokemon), result)
     }
 
 }
