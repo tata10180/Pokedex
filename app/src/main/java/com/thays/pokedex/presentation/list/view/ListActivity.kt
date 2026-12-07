@@ -58,7 +58,7 @@ class ListActivity : AppCompatActivity(), View.OnClickListener {
         if(v?.id == R.id.favorite_heart){
             val intent = Intent(this, FavoritePokemonActivity::class.java)
             startActivity(intent)
-        }
+        } //aqui entra o coracao com borda e sem ne
     }
     private fun observeViewModel() {
         viewModel.uiState.observe(this) { state ->

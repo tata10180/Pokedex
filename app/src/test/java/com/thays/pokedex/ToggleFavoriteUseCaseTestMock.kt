@@ -5,7 +5,6 @@ import com.thays.pokedex.domain.usecase.ToggleFavoriteUseCase
 import org.junit.Test
 
 object ToggleFavoriteUseCaseTestMock {
-      val useCase = ToggleFavoriteUseCase()
      val pokemon = Pokemon(
         1,
         "Bulbasaur",

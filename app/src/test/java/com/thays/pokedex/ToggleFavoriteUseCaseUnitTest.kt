@@ -2,42 +2,46 @@ package com.thays.pokedex
 
 import com.thays.pokedex.ToggleFavoriteUseCaseTestMock.pokemon
 import com.thays.pokedex.ToggleFavoriteUseCaseTestMock.pokemon_second
-import com.thays.pokedex.ToggleFavoriteUseCaseTestMock.useCase
+import com.thays.pokedex.domain.usecase.ToggleFavoriteUseCase
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ToggleFavoriteUseCaseUnitTest {
+    private val useCase = ToggleFavoriteUseCase()
 
     @Test
-    fun toggling_on_a_null_list_adds_the_pokemon() {
+    fun `toggling on a null list adds the pokemon`() {
         val result = useCase(null, pokemon)
 
         assertEquals(listOf(pokemon), result)
     }
+
     @Test
-    fun toggling_on_an_empty_list_adds_the_pokemon(){
-        val result = useCase(emptyList(),pokemon)
+    fun `toggling on an empty list adds the pokemon`() {
+        val result = useCase(emptyList(), pokemon)
         assertEquals(listOf(pokemon), result)
     }
+
     @Test
-    fun toggling_removes_a_favorite_pokemon(){
+    fun `toggling removes a favorite pokemon`() {
         val pokemons = listOf(pokemon, pokemon_second)
         val remove = pokemon
         val result = useCase(pokemons, remove)
 
-        assertEquals(listOf(pokemon_second),result)
+        assertEquals(listOf(pokemon_second), result)
     }
+
     @Test
-    fun toggling_adds_a_new_pokemon(){
+    fun `toggling adds a new pokemon`() {
         val pokemons = listOf(pokemon)
         val add = pokemon_second
         val result = useCase(pokemons, add)
 
-        assertEquals(listOf(pokemon,pokemon_second), result)
+        assertEquals(listOf(pokemon, pokemon_second), result)
     }
 
     @Test
-    fun toggling_imutability(){
+    fun `toggling imutability`() {
         val currentList = listOf(pokemon)
         val result = useCase(currentList, pokemon_second)
 
@@ -45,11 +49,12 @@ class ToggleFavoriteUseCaseUnitTest {
         assertEquals(listOf(pokemon), currentList)
 
     }
+
     @Test
-    fun toggling_a_pokemon_that_doesnt_exist(){
+    fun `toggling a pokemon that doesnt exist`() {
         val currentList = listOf(pokemon)
         val pokemonNotInList = pokemon_second
-        val result = currentList.filterNot{ it == pokemonNotInList}
+        val result = currentList.filterNot { it == pokemonNotInList }
 
         assertEquals(listOf(pokemon), result)
     }

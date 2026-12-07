@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.thays.pokedex.domain.model.Pokemon
 import com.thays.pokedex.domain.repository.ListRepository
+import com.thays.pokedex.domain.usecase.ToggleFavoriteUseCase
 import kotlinx.coroutines.launch
 import java.io.IOException
 
@@ -17,7 +18,7 @@ sealed class PokemonUiState {
     data class Error(val message: String) : PokemonUiState()
 }
 
-class ListViewModel(private val repository: ListRepository) : ViewModel() {
+class ListViewModel(private val repository: ListRepository, private val toggleFavoriteUseCase: ToggleFavoriteUseCase) : ViewModel() {
 
     private val _uiState = MutableLiveData<PokemonUiState>()
     val uiState: LiveData<PokemonUiState> = _uiState
