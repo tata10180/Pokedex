@@ -15,6 +15,7 @@ import com.bumptech.glide.Glide
 import com.thays.pokedex.R
 import com.thays.pokedex.databinding.ActivityListBinding
 import com.thays.pokedex.di.PokemonApplication
+import com.thays.pokedex.domain.usecase.ToggleFavoriteUseCase
 import com.thays.pokedex.presentation.favorites.FavoritePokemonActivity
 import com.thays.pokedex.presentation.list.viewmodel.ListViewModel
 import com.thays.pokedex.presentation.list.viewmodel.ListViewModelFactory
@@ -24,7 +25,7 @@ class ListActivity : AppCompatActivity(), View.OnClickListener {
     //bsucar entender melhor dps o factoryproducer
     private val viewModel: ListViewModel by viewModels {
         val container = (application as PokemonApplication).container
-        ListViewModelFactory(container.listRepository)
+        ListViewModelFactory(container.listRepository, ToggleFavoriteUseCase())
     }
     private lateinit var binding: ActivityListBinding //precisa fazer binding aqui, e conectar, nao lembro como..
     private lateinit var pokemonAdapter: PokemonListAdapter

@@ -50,7 +50,7 @@ class PokemonListAdapter :
 
         viewHolder.pokemonBinding(pokemon)
         //colar as coisas, colar o objeto na view, cards iguais nao tem logica. so cards diferentes
-
+//a conexao com o favorite comeca aqui
     }
 
     override fun getItemCount(): Int {

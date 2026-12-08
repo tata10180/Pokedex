@@ -10,6 +10,7 @@ import com.thays.pokedex.data.repository.LoginRepositoryImpl
 import com.thays.pokedex.domain.repository.ListRepository
 import com.thays.pokedex.domain.repository.LoginRepository
 import com.thays.pokedex.domain.repository.SessionStorage
+import com.thays.pokedex.domain.usecase.ToggleFavoriteUseCase
 
 class AppContainer(context: Context) {
 

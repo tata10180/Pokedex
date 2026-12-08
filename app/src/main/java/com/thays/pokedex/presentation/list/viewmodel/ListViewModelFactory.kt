@@ -9,6 +9,6 @@ class ListViewModelFactory(private val repository: ListRepository, private val t
 
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return ListViewModel(repository) as T
+        return ListViewModel(repository, toggleFavoriteUseCase) as T
     }
 }

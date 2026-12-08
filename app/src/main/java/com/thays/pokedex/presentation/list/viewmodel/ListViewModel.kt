@@ -21,6 +21,8 @@ sealed class PokemonUiState {
 class ListViewModel(private val repository: ListRepository, private val toggleFavoriteUseCase: ToggleFavoriteUseCase) : ViewModel() {
 
     private val _uiState = MutableLiveData<PokemonUiState>()
+    private val _favoritePokemonList = MutableLiveData<List<Pokemon>>(emptyList())
+    val favoritePokemonList: LiveData<List<Pokemon>> = _favoritePokemonList
     val uiState: LiveData<PokemonUiState> = _uiState
 
     init{loadPokemon(100, 0)}
@@ -36,6 +38,10 @@ class ListViewModel(private val repository: ListRepository, private val toggleFa
                 _uiState.value = PokemonUiState.Error(e.message ?: "Unknown error")
             }
         }
+    }
+    fun onFavoriteClick(pokemon: Pokemon){
+        val updatedList = toggleFavoriteUseCase(_favoritePokemonList.value, pokemon)
+        _favoritePokemonList.value = updatedList
     }
 
 }
